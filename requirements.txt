@@ -1,0 +1,4 @@
+# Optional desktop helper and PDF extraction. The web server uses Python's standard library.
+keyboard>=0.13.5,<0.14
+pyperclip>=1.8.2,<2
+PyMuPDF>=1.23,<2

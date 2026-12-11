@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六级阅读生词本</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">📖 六级阅读生词本</div>
+  <nav>
+    <button id="tab-read" class="tab active">阅读</button>
+    <button id="tab-book" class="tab">生词本 <span id="book-count" class="pill"></span></button>
+    <button id="tab-review" class="tab">复习</button>
+  </nav>
+  <div class="spacer"></div>
+  <label class="checkbox-label" title="关闭后只能点击单个单词查词">
+    <input type="checkbox" id="auto-popup" checked> 选中自动查词
+  </label>
+</header>
+
+<main>
+  <!-- ============ 阅读 ============ -->
+  <section id="view-read" class="view active">
+    <aside id="articles-panel">
+      <details id="paste-box" open>
+        <summary>＋ 粘贴新文章</summary>
+        <input id="article-title" placeholder="文章标题（可留空）">
+        <textarea id="article-text" placeholder="把六级阅读文章粘贴到这里…&#10;（从 PDF / 网页复制正文即可；PDF 复制不出来就直接点下面「上传 PDF」）"></textarea>
+        <p id="article-status" class="muted" role="status" aria-live="polite"></p>
+        <div class="btn-row" style="justify-content:flex-start; margin-bottom:8px">
+          <label class="ghost file-btn">📄 上传 PDF 自动提取<input type="file" id="pdf-file" accept=".pdf,application/pdf" hidden></label>
+          <button id="btn-clipboard" class="ghost">📋 读取剪贴板</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-load-sample" class="ghost">试试示例文章</button>
+          <button id="btn-save-article" class="primary">保存并阅读</button>
+        </div>
+      </details>
+      <h3>我的文章</h3>
+      <div id="article-list"></div>
+    </aside>
+    <article id="article-view">
+      <form id="lookup-form" class="lookup-bar" role="search">
+        <label for="lookup-text">查词 / 翻译</label>
+        <input id="lookup-text" maxlength="4000" placeholder="输入单词、搭配或句子，按回车查询" autocomplete="off" required>
+        <button class="primary" type="submit">查询</button>
+      </form>
+      <div id="article-empty">
+        <div class="empty-icon">←</div>
+        <p>在左侧选择或新建一篇文章开始阅读</p>
+        <p class="muted">选中单词/词组即弹出查词框，点「加入生词本」收藏<br>已收藏的词会自动画上下划线</p>
+      </div>
+      <h2 id="article-title-view" class="hidden"></h2>
+      <div id="article-body"></div>
+    </article>
+  </section>
+
+  <!-- ============ 生词本 ============ -->
+  <section id="view-book" class="view">
+    <div class="toolbar">
+      <input id="book-search" placeholder="搜索单词…">
+      <select id="book-filter">
+        <option value="all">全部</option>
+        <option value="unmastered">未掌握</option>
+        <option value="mastered">已掌握</option>
+      </select>
+      <select id="book-article"><option value="">全部来源</option></select>
+      <button id="btn-hide-chinese" class="ghost" title="隐藏中文意思，先自己回忆，点击可显示某一条">🙈 隐藏中文</button>
+      <details id="import-box">
+        <summary class="ghost-btn-like">批量导入</summary>
+        <div class="import-body">
+          <textarea id="import-text" placeholder="每行一个单词，回车分隔&#10;例如：&#10;prevalence&#10;substantial&#10;deteriorate"></textarea>
+          <button id="btn-import" class="primary">导入这些词</button>
+        </div>
+      </details>
+      <div class="spacer"></div>
+      <button id="btn-import-progress" class="ghost" title="把手机版复习的进度合并回电脑">📥 手机进度</button>
+      <button id="btn-export-progress" class="ghost">导出进度与历史</button>
+      <button id="btn-export" class="ghost">导出 CSV</button>
+    </div>
+    <div id="book-list"></div>
+    <div id="book-empty" class="hidden">生词本还是空的，去「阅读」里选中生词加入吧</div>
+  </section>
+
+  <!-- ============ 复习 ============ -->
+  <section id="view-review" class="view">
+    <div id="review-setup">
+      <h2>复习</h2>
+      <p class="muted">先看英文回想中文意思，想好了再点「显示中文」核对。按空格键也可翻面。</p>
+      <div class="setup-row">
+        <label>范围
+          <select id="rev-scope">
+            <option value="due">今日到期（推荐）</option>
+            <option value="all">全部生词</option>
+            <option value="unmastered">未掌握的</option>
+            <option value="difficult">高频错词（错过至少 5 次）</option>
+            <option value="recent">最近 7 天加入的</option>
+          </select>
+        </label>
+        <label>模式
+          <select id="rev-mode">
+            <option value="word">只看单词</option>
+            <option value="context">例句挖空（先回想英文）</option>
+            <option value="drill">易混辨析（看中文选词）</option>
+          </select>
+        </label>
+        <label class="checkbox-label"><input type="checkbox" id="auto-speak" checked> 自动朗读</label>
+        <button id="btn-start-review" class="primary">开始复习</button>
+        <p class="muted">今日到期先复习旧词，每轮最多加入 5 个新词。其他范围和易混辨析用于练习。</p>
+      </div>
+      <div class="setup-row">
+        <label>到期模式每轮最多
+          <input type="number" id="rev-cap" min="5" max="200" style="width:64px;padding:6px;border:1px solid var(--line);border-radius:6px;">
+          个（积压赶进度用）
+        </label>
+        <button id="btn-spread" class="ghost">把积压分摊到每天</button>
+      </div>
+      <div id="rev-counts" class="muted"></div>
+    </div>
+
+    <div id="review-stage" class="hidden">
+      <button id="btn-stop-review" class="ghost">结束本轮</button>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+      <div id="progress-text" class="muted"></div>
+      <div id="review-card">
+        <div class="rev-word" id="rev-word"></div>
+        <div class="rev-phonetic" id="rev-phonetic"></div>
+        <button id="rev-speak" class="speak-btn">🔊 朗读</button>
+        <div id="drill-front" class="hidden">
+          <div class="drill-q">选出与以下释义对应的英文单词：</div>
+          <div class="drill-meanings" id="drill-meanings"></div>
+          <div class="drill-opts" id="drill-opts"></div>
+        </div>
+        <div class="rev-context hidden" id="rev-context"></div>
+        <div class="rev-back hidden" id="rev-back">
+          <div id="rev-meanings"></div>
+          <div id="rev-sentence" class="muted"></div>
+          <div id="rev-morph"></div>
+          <div id="rev-confuse"></div>
+        </div>
+        <div class="rev-actions" id="rev-actions">
+          <span id="drill-result" class="hidden"></span>
+          <button id="btn-reveal" class="primary big">显示中文（空格）</button>
+          <button id="btn-drill-next" class="primary big hidden">下一个（空格）</button>
+        </div>
+        <div class="rev-actions hidden" id="grade-actions">
+          <button id="btn-grade-0" class="grade bad">😵 不认识 <kbd>1</kbd></button>
+          <button id="btn-grade-1" class="grade mid">🤔 模糊 <kbd>2</kbd></button>
+          <button id="btn-grade-2" class="grade good">✅ 认识 <kbd>3</kbd></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="review-summary" class="hidden"></div>
+    <p class="muted" id="review-history"></p>
+  </section>
+</main>
+
+<!-- 查词弹窗 -->
+<div id="popup" class="hidden" role="dialog" aria-label="查词结果">
+  <div class="popup-head">
+    <b id="p-word"></b><span id="p-phonetic"></span>
+    <span id="p-speak"></span>
+    <span id="p-tags"></span>
+    <button id="p-close" class="x" aria-label="关闭查词结果">×</button>
+  </div>
+  <div id="p-status" class="muted" role="status" aria-live="polite"></div>
+  <button id="p-retry" class="ghost hidden">重新查询</button>
+  <button id="p-translate" class="ghost hidden">按整句翻译</button>
+  <div id="p-senses"></div>
+  <div id="p-morph"></div>
+  <details id="p-more" class="hidden"><summary>更多释义</summary><div id="p-senses-rest"></div></details>
+  <div id="p-manual" class="hidden">
+    <textarea id="p-manual-text" placeholder="未查到释义，可手动填写（每行一条）"></textarea>
+  </div>
+  <div id="p-sentence"></div>
+  <p id="p-hint" class="muted">勾选原句中的意思，也可以编辑释义后收藏。</p>
+  <div class="popup-actions">
+    <button id="p-add" class="primary">＋ 加入生词本</button>
+    <button id="p-add-sent" class="ghost hidden">也收进生词本</button>
+    <button id="p-editbtn" class="ghost">编辑释义</button>
+    <button id="p-remove" class="ghost hidden danger-text">移出生词本</button>
+  </div>
+</div>
+
+<!-- 手机进度导入 -->
+<div id="sync-mask" class="hidden">
+  <div id="sync-box">
+    <h3>📥 导入手机复习进度</h3>
+    <p class="muted" style="margin:8px 0">手机版 →「进度导出」→ 生成进度码 → 复制后微信发到电脑，把内容粘贴到这里。<br>合并规则：按词取"最后复习时间"较新的一边的记录。</p>
+    <textarea id="sync-text" placeholder='粘贴进度码 JSON，形如 {"exported_at":..., "progress":{...}}'></textarea>
+    <div class="btn-row" style="margin-top:10px">
+      <button id="sync-cancel" class="ghost">取消</button>
+      <button id="sync-ok" class="primary">导入</button>
+    </div>
+  </div>
+</div>
+
+<!-- 帮助 -->
+<div id="help-mask" class="hidden">
+  <div id="help-box">
+    <h3>怎么用</h3>
+    <ol>
+      <li><b>阅读</b>：把文章正文粘贴到左侧，保存后即可阅读。选中单词或词组会自动弹出查词框（也可以直接单击某个单词）。</li>
+      <li><b>收藏</b>：查词框里默认勾选前几条释义，想只留"文中意思"就自己改勾选，点「加入生词本」。文中自动记下这句话作为例句。</li>
+      <li><b>复习</b>：进入「复习」，先看英文回想中文 → 点「显示中文」核对 → 按 认识/模糊/不认识 打分。单词熟了以后自动进入低优先级。</li>
+      <li><b>生词本</b>：可搜索、筛选，点「🙈 隐藏中文」可以随时自测；也能导出 CSV（Excel 可打开）。</li>
+    </ol>
+    <p class="muted">查词需要联网（走有道词典接口，和有道翻译同源）；生词数据全部保存在本机 <b>data.sqlite</b> 文件里，备份只需复制整个文件夹。</p>
+    <button id="btn-help-close" class="primary">知道了</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/static/review-policy.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

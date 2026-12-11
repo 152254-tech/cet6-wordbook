@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 280px; margin: 0; font-family: "Microsoft YaHei", system-ui, sans-serif;
+         background: #f6f4ef; color: #2d2a26; font-size: 14px; }
+  header { display: flex; align-items: center; gap: 8px; padding: 12px 16px 8px; }
+  header b { font-size: 15px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #c0564f; }
+  .dot.on { background: #3a7d5f; }
+  .status { padding: 0 16px 8px; color: #8a8578; font-size: 12.5px; }
+  .count { padding: 0 16px 4px; font-size: 13px; }
+  .count b { color: #3a7d5f; font-size: 16px; }
+  .btns { display: flex; flex-direction: column; gap: 8px; padding: 8px 16px 4px; }
+  .btns a { display: block; text-align: center; background: #3a7d5f; color: #fff;
+            text-decoration: none; padding: 8px; border-radius: 8px; font-size: 14px; }
+  .btns a:hover { background: #2f6a4f; }
+  .toggle { display: flex; align-items: center; gap: 8px; padding: 10px 16px; }
+  .tips { padding: 4px 16px 14px; color: #8a8578; font-size: 12px; line-height: 1.7; }
+  .tips b { color: #2d2a26; }
+</style>
+</head>
+<body>
+  <header><b>📖 六级阅读生词本</b><span class="dot" id="dot"></span></header>
+  <div class="status" id="status">正在连接本地服务…</div>
+  <div class="count" id="count"></div>
+  <div class="btns">
+    <a href="http://127.0.0.1:8931/" target="_blank">打开阅读 / 复习应用</a>
+  </div>
+  <div class="toggle">
+    <input type="checkbox" id="enabled" checked>
+    <label for="enabled">在网页上启用划词弹窗</label>
+  </div>
+  <div class="tips">
+    <b>用法</b>：普通网页——划选单词/词组/句子，自动弹出查词框。<br>
+    <b>PDF</b>（浏览器内置阅读器）——选中文字后<b>右键</b> →「📖 六级生词本 · 查词 / 翻译所选」→
+    浏览器<b>侧边栏</b>会出现翻译面板，一直在，不会自己消失。<br>
+    使用前先双击 start.bat 启动服务。
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

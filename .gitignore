@@ -1,0 +1,35 @@
+# Personal vocabulary, review records and caches
+*.sqlite
+*.sqlite-*
+*.db
+mobile_morph_cache.json
+六级生词本-手机版.html
+/miniprogram/data.js
+/ios-study-site/
+
+# Credentials and machine-local settings
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+project.private.config.json
+.wechat/
+.openai/
+
+# Build output and local tools
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.tmp/
+*.log
+*.exe
+*.msi
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db

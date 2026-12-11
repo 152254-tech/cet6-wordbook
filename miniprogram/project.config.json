@@ -1,0 +1,15 @@
+{
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectName": "cet6-wordbook",
+  "libVersion": "3.0.0",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "urlCheck": false,
+    "postcss": true,
+    "ignoreUploadUnusedFiles": true
+  },
+  "condition": {}
+}

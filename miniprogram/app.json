@@ -1,0 +1,23 @@
+{
+  "pages": ["pages/review/review", "pages/book/book", "pages/sync/sync"],
+  "window": {
+    "navigationBarTitleText": "六级生词本",
+    "navigationBarBackgroundColor": "#3a7d5f",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f6f4ef",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a8578",
+    "selectedColor": "#2f6a4f",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/review/review", "text": "复习", "iconPath": "icons/review.png", "selectedIconPath": "icons/review_on.png" },
+      { "pagePath": "pages/book/book", "text": "生词本", "iconPath": "icons/book.png", "selectedIconPath": "icons/book_on.png" },
+      { "pagePath": "pages/sync/sync", "text": "同步", "iconPath": "icons/sync.png", "selectedIconPath": "icons/sync_on.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

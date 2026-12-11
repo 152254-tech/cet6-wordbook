@@ -1,0 +1,18 @@
+<view class="wrap">
+  <view class="card">
+    <view class="stat">{{stat}}</view>
+    <button class="btn main" bindtap="genExp">📤 生成进度码并复制（发微信回电脑）</button>
+    <view class="tip">在电脑端生词本点「📥 手机进度」粘贴导入即可合并（按最后复习时间取新）。</view>
+  </view>
+  <view class="card">
+    <view class="stat">📥 导入电脑发来的进度码</view>
+    <textarea class="ta" value="{{impText}}" bindinput="onImp" placeholder="粘贴电脑端导出的进度 JSON" maxlength="200000"></textarea>
+    <button class="btn main" bindtap="doImport">导入并合并（只取更新的记录）</button>
+    <view class="tip">{{impMsg}}</view>
+  </view>
+  <view class="tip card2">
+    说明：小程序的进度保存在微信里，稳定不丢（这也是它比 HTML 文件版可靠的原因）。
+    电脑端新收的词需要重新上传体验版后才会出现——把电脑端生词本文件夹里的
+    <text decode="{{true}}">&lt;</text>data.js<text decode="{{true}}">&gt;</text> 更新一下重新上传即可。
+  </view>
+</view>

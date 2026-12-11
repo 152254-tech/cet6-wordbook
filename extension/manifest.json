@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "六级阅读生词本",
+  "version": "1.1.3",
+  "description": "任意网页划词查词、一键加入本地生词本；PDF 里选中后右键调出翻译面板。需配合本地服务 (127.0.0.1:8931) 使用。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["contextMenus", "notifications", "storage", "sidePanel"],
+  "host_permissions": ["http://127.0.0.1:8931/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "六级阅读生词本",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "exclude_matches": ["http://127.0.0.1:8931/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

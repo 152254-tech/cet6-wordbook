@@ -1,0 +1,24 @@
+<view class="wrap">
+  <view class="row">
+    <input class="q" placeholder="搜索单词…" value="{{q}}" bindinput="onQ" />
+    <button class="g" bindtap="onHideCn">{{hideCn ? '👁 显示中文' : '🙈 隐藏中文'}}</button>
+  </view>
+  <view wx:for="{{list}}" wx:key="word" class="card wl {{hideCn ? 'blur' : ''}}">
+    <view class="m">
+      <view class="hd">
+        <text class="ww">{{item.word}}</text>
+        <text class="ph">{{item.phonetic ? '/'+item.phonetic+'/' : ''}}</text>
+        <text class="lv {{item.lvCls}}">{{item.lvText}}</text>
+        <text wx:if="{{item.due}}" class="due">{{item.due}}</text>
+      </view>
+      <view class="mn">
+        <view wx:for="{{item.meanings}}" wx:for-item="m" wx:key="*this">{{m}}</view>
+      </view>
+      <view wx:if="{{item.sentence}}" class="sn">文中：{{item.sentence}}</view>
+      <view wx:if="{{item.morph}}" class="morph">🧩 {{item.morph}}</view>
+      <view wx:if="{{item.cf}}" class="cf">⚠ 易混：{{item.cf}}</view>
+    </view>
+    <button class="spk" data-w="{{item.word}}" bindtap="say">🔊</button>
+  </view>
+  <view wx:if="{{!list.length}}" class="empty">没有匹配的词</view>
+</view>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; font-family: "Microsoft YaHei", system-ui, sans-serif; background: #fff;
+         color: #2d2a26; font-size: 14px; }
+  header { display: flex; align-items: center; gap: 8px; padding: 14px 16px 6px;
+           border-bottom: 1px solid #e5e1d8; }
+  header b { font-size: 15px; }
+  header .sp { flex: 1; }
+  header a { color: #3a7d5f; font-size: 12.5px; text-decoration: none; }
+  #querybar { padding: 10px 16px 0; }
+  #querybar form { display: flex; gap: 6px; }
+  #querybar input {
+    flex: 1; padding: 8px 10px; border: 1px solid #e5e1d8; border-radius: 8px;
+    font-size: 14px; font-family: inherit; outline: none;
+  }
+  #querybar input:focus { border-color: #3a7d5f; }
+  #querybar button { border: 1px solid #e5e1d8; background: #fff; border-radius: 8px;
+    cursor: pointer; font-size: 14px; padding: 0 12px; }
+  #querybar button:hover { background: #e5f0ea; }
+  #card { padding: 14px 16px 20px; }
+  .head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .head b { font-size: 20px; font-family: Georgia, serif; }
+  .phon { color: #8a8578; font-family: Georgia, serif; }
+  .tags { display: inline-flex; gap: 4px; }
+  .tag { background: #e5f0ea; color: #2f6a4f; border-radius: 4px; font-size: 11px; padding: 1px 6px; }
+  .tag.cet6 { background: #fdeeda; color: #b06a12; font-weight: 700; }
+  .spk { border: 1px solid #e5e1d8; background: #fff; border-radius: 12px; font-size: 12px;
+         padding: 2px 9px; color: #2f6a4f; cursor: pointer; }
+  .spk:hover { background: #e5f0ea; }
+  .sense { display: flex; gap: 8px; align-items: baseline; padding: 3px 4px; border-radius: 6px;
+           cursor: pointer; line-height: 1.7; }
+  .sense:hover { background: #e5f0ea; }
+  .sense input { accent-color: #3a7d5f; }
+  .pos { color: #2f6a4f; font-weight: 600; white-space: nowrap; }
+  .wfs { color: #8a8578; font-size: 12.5px; margin-top: 6px; }
+  .mt { font-size: 15.5px; line-height: 1.9; padding: 10px 12px; background: #e5f0ea;
+        border-radius: 8px; margin: 6px 0; }
+  .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .btn { background: #3a7d5f; color: #fff; border: none; padding: 8px 16px; border-radius: 8px;
+         font-size: 14px; cursor: pointer; }
+  .btn:hover { background: #2f6a4f; }
+  .btn.ghost { background: #fff; border: 1px solid #e5e1d8; color: #2d2a26; }
+  .btn.ghost:hover { border-color: #3a7d5f; color: #2f6a4f; }
+  .btn.danger { background: #fff; border: 1px solid #e5e1d8; color: #c0564f; }
+  .btn.danger:hover { border-color: #c0564f; }
+  .muted { color: #8a8578; font-size: 12.5px; line-height: 1.7; }
+  .empty { padding: 30px 10px; text-align: center; color: #8a8578; }
+  .ok { color: #3a7d5f; font-size: 13px; }
+</style>
+</head>
+<body>
+  <header>
+    <b>📖 六级生词本</b><span class="sp"></span>
+    <a href="http://127.0.0.1:8931/" target="_blank">打开应用</a>
+  </header>
+  <div id="querybar">
+    <form id="qf">
+      <input id="q" placeholder="选词后自动填入，可手动修改后回车重查">
+      <button type="submit" title="重新查询">🔍</button>
+    </form>
+  </div>
+  <div id="card"><div class="empty">在网页或 PDF 里选中文字 → 右键<br>「📖 六级生词本 · 查词 / 翻译所选」</div></div>
+  <script src="panel.js"></script>
+</body>
+</html>

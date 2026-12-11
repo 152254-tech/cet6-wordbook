@@ -1,0 +1,93 @@
+<view class="wrap">
+  <!-- 设置界面 -->
+  <view wx:if="{{!stage && !summary}}" class="card">
+    <view class="row">
+      <picker mode="selector" range="{{['今日到期','未掌握','高频错词','全部']}}" value="{{scopeIndex || 0}}" bindchange="onScope">
+        <view class="picker">{{scope==='due'?'今日到期':scope==='unmastered'?'未掌握':scope==='difficult'?'高频错词':'全部'}} ▾</view>
+      </picker>
+      <picker mode="selector" range="{{['看词回忆','例句挖空','易混辨析']}}" value="{{mode==='word'?0:mode==='context'?1:2}}" bindchange="onMode">
+        <view class="picker">{{mode==='word'?'看词回忆':mode==='context'?'例句挖空':'易混辨析'}} ▾</view>
+      </picker>
+    </view>
+    <view class="row switchrow">
+      <text class="muted">自动朗读发音</text>
+      <switch checked="{{autoSpeak}}" bindchange="onAutoSpeak" color="#3a7d5f"/>
+    </view>
+    <view class="row switchrow">
+      <text class="muted">到期模式每轮上限</text>
+      <input type="number" class="capin" value="{{capInput || 25}}" bindblur="onCap" />
+    </view>
+    <view wx:if="{{capNote}}" class="tip" style="color:var(--warn)">{{capNote}}</view>
+    <button class="btn main" bindtap="start">开始复习</button>
+    <view class="tip">{{counts}}</view>
+    <view class="tip">先复习到期旧词，每轮最多学 5 个新词。其他范围和易混辨析用于练习。</view>
+    <view class="tip">辨析模式需要生词本里有相似词对；发音功能在体验版中需打开「开发调试」一次。</view>
+  </view>
+
+  <!-- 答题界面 -->
+  <view wx:if="{{stage}}">
+    <view class="pbar"><view class="pfill" style="width:{{progress}}%"></view></view>
+    <view class="ptext">{{ptext}}</view>
+    <view class="card rev">
+
+      <!-- 辨析题面 -->
+      <block wx:if="{{mode==='drill' && !back}}">
+        <view class="drillq">选出与释义对应的单词</view>
+        <view class="dm"><view wx:for="{{drillMeanings}}" wx:key="index"><text class="p">{{item}}</text></view></view>
+        <view class="opts">
+          <button wx:for="{{drillOpts}}" wx:key="*this" class="opt {{drillPick && item===drillPick.chosen && !drillPick.correct ? 'no' : ''}} {{drillPick && item===drillPick.chosen && drillPick.correct ? 'ok' : ''}}"
+            disabled="{{drillPick}}" data-w="{{item}}" bindtap="pick">{{item}}</button>
+        </view>
+      </block>
+
+      <!-- 普通题面 -->
+      <block wx:if="{{mode!=='drill' && !back}}">
+        <block wx:if="{{!ctxMask}}">
+          <view class="w">{{w.word}}</view>
+          <view class="ph">{{w.phonetic ? '/'+w.phonetic+'/' : ''}}</view>
+          <button class="spk" bindtap="say">🔊 朗读</button>
+        </block>
+        <view wx:if="{{ctxMask}}" class="ctx">{{ctxMask}}</view>
+        <button class="btn main" bindtap="reveal">{{ctxMask ? '核对单词和释义' : '显示中文'}}</button>
+      </block>
+
+      <!-- 背面 -->
+      <block wx:if="{{back}}">
+        <block>
+          <view class="w {{w.word.length>16?'small':''}}">{{w.word}}</view>
+          <view class="ph">{{w.phonetic ? '/'+w.phonetic+'/' : ''}}</view>
+          <button class="spk" bindtap="say">🔊 朗读</button>
+        </block>
+        <view class="ms"><view wx:for="{{w.meanings}}" wx:key="*this"><text class="p">{{item}}</text></view></view>
+        <view wx:if="{{w.sentence}}" class="sent">文中：{{w.sentence}}</view>
+        <view wx:if="{{morph}}" class="morph">🧩 {{morph}}</view>
+        <view wx:if="{{cf}}" class="cf">⚠ 易混：{{cf}}</view>
+        <view class="res {{drillPick && drillPick.correct ? 'ok' : 'no'}}" wx:if="{{drillPick}}">
+          {{drillPick.correct ? '✓ 答对了' : '✗ 正确答案：' + w.word}}
+        </view>
+        <view class="grades" wx:if="{{mode!=='drill'}}">
+          <button class="g g0" bindtap="grade" data-r="0">😵 不认识</button>
+          <button class="g g1" bindtap="grade" data-r="1">🤔 模糊</button>
+          <button class="g g2" bindtap="grade" data-r="2">✅ 认识</button>
+        </view>
+        <button wx:if="{{mode==='drill'}}" class="btn main" bindtap="drillNext">下一个</button>
+      </block>
+    </view>
+  </view>
+
+  <!-- 结算 -->
+  <view wx:if="{{summary}}" class="card center">
+    <view class="sumtitle">本轮完成 🎉</view>
+    <view class="sumrow">
+      <view>一次通过 <b class="ok">{{sumText.pass}}</b></view>
+      <view>不认识 <b class="no">{{sumText.n0}}</b></view>
+      <view>模糊 <b class="mid">{{sumText.n1}}</b></view>
+    </view>
+    <view class="tip" wx:if="{{missedChips.length}}">
+      <text wx:for="{{missedChips}}" wx:key="word" class="chip">{{item.word}}</text>
+    </view>
+    <button class="btn main" wx:if="{{missedChips.length}}" bindtap="again">再来一轮没掌握的（{{missedChips.length}}）</button>
+    <button class="btn g" wx:if="{{moreBatch}}" bindtap="nextBatch">继续下一批（还有 {{moreCount}} 个积压）</button>
+    <button class="btn g" bindtap="backSetup">返回</button>
+  </view>
+</view>
